@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FilmFinder AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#080d19;color:white;
+font-family:Arial,sans-serif;text-align:center;
+}
+header{padding:25px 15px}
+.logo{font-size:30px;font-weight:bold;color:#55b6ff}
+.tag{color:#aab5c8;font-size:13px}
+main{padding:20px;max-width:500px;margin:auto}
+h1{font-size:29px;margin-top:35px}
+p{color:#aab5c8;line-height:1.6}
+.panel{
+background:#141e30;border:1px solid #293b55;
+border-radius:18px;padding:25px;margin-top:25px;
+}
+.upload{
+display:block;border:2px dashed #478bd0;
+border-radius:15px;padding:35px 15px;
+cursor:pointer;background:#101b2d;
+}
+.upload span{font-size:45px}
+button{
+border:0;border-radius:10px;padding:14px 22px;
+background:#1689ed;color:white;font-size:16px;
+font-weight:bold;cursor:pointer;margin:10px;
+}
+select{
+padding:10px;border-radius:8px;
+background:#141e30;color:white;
+}
+video,img{width:100%;border-radius:12px;margin-top:15px}
+#preview{display:none}
+#status{color:#64c5ff;margin-top:20px}
+footer{padding:35px;color:#78869e;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🎬 FilmFinder AI</div>
+<div class="tag">BY SULTIX NG VISUALS</div>
+</header>
+
+<main>
+<select id="lang" onchange="changeLang()">
+<option value="en">English</option>
+<option value="ha">Hausa</option>
+</select>
+
+<h1 id="heading">Discover Any Movie</h1>
+<p id="description">
+Upload a short video or screenshot and find out
+the name of the movie.
+</p>
+
+<div class="panel">
+<label class="upload" for="file">
+<span>🎥</span>
+<h3 id="choose">Choose Video or Screenshot</h3>
+<p id="formats">MP4, MOV, JPG, PNG</p>
+</label>
+
+<input id="file" type="file"
+accept="video/*,image/*" hidden
+onchange="showPreview(event)">
+
+<div id="preview">
+<video id="vid" controls hidden></video>
+<img id="pic" hidden alt="Selected screenshot">
+</div>
+
+<button onclick="document.getElementById('file').click()" id="uploadBtn">
+Upload File
+</button>
+
+<p id="status">Ready to find your movie?</p>
+</div>
+
+<p id="note">
+Hollywood • Bollywood • Nollywood • Kannywood
+</p>
+</main>
+
+<footer>
+© 2026 SULTIX NG VISUALS<br>
+FilmFinder AI
+</footer>
+
+<script>
+function showPreview(event){
+const file=event.target.files[0];
+if(!file)return;
+const url=URL.createObjectURL(file);
+const video=document.getElementById('vid');
+const pic=document.getElementById('pic');
+document.getElementById('preview').style.display='block';
+video.hidden=true;
+pic.hidden=true;
+if(file.type.startsWith('video/')){
+video.src=url;
+video.hidden=false;
+}else{
+pic.src=url;
+pic.hidden=false;
+}
+document.getElementById('status').textContent=
+document.getElementById('lang').value==='ha'
+?'An zabi fayil cikin nasara.':'File selected successfully.';
+}
+function changeLang(){
+const ha=document.getElementById('lang').value==='ha';
+document.getElementById('heading').textContent=ha?'Gano Duk Wani Fim':'Discover Any Movie';
+document.getElementById('description').textContent=ha?
+'Shigar da gajeren bidiyo ko hoton fim domin gano sunansa.':
+'Upload a short video or screenshot and find out the name of the movie.';
+document.getElementById('choose').textContent=ha?'Zabi Bidiyo ko Hoto':'Choose Video or Screenshot';
+document.getElementById('uploadBtn').textContent=ha?'Saka Fayil':'Upload File';
+document.getElementById('formats').textContent=ha?'Bidiyo da Hotuna':'MP4, MOV, JPG, PNG';
+document.getElementById('status').textContent=ha?'A shirye don gano fim?':'Ready to find your movie?';
+document.getElementById('note').textContent=ha?
+'Hollywood • Bollywood • Nollywood • Kannywood':
+'Hollywood • Bollywood • Nollywood • Kannywood';
+}
+</script>
+</body>
+</html>
